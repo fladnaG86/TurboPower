@@ -1,0 +1,10 @@
+# binari generati dalla build (rigenerabili con `make`)
+build/
+
+# binari di terzi (VoltageShift kext + CLI) — NON redistribuibili in repo pubblico.
+# Vedi README "Ottenere VoltageShift" per procurarseli e posizionarli qui prima di installare.
+staging/
+
+# log e OS
+*.log
+.DS_Store
