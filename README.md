@@ -73,9 +73,16 @@ Produce `build/TurboPower.app` e `build/turbopower-daemon` (copia anche staging 
 - Log: `tail -f /var/log/turbopower-daemon.log`
 - Manuale: `/usr/local/bin/voltageshift info`
 
-## Rischio noto
+## Compatibilità e kext
 
-VoltageShift è un kext legacy non firmato (release 2020/2021). Su **macOS 26.5** potrebbe non caricarsi anche con l'eccezione kext di SIP. Essendo su Intel le probabilità sono migliori ma non garantite. Se il kext non si carica, l'app mostra "kext: ✗ non caricato" e i controlli falliscono con messaggio chiaro — è un limite di VoltageShift/OS, non dell'app.
+VoltageShift è un kext legacy non firmato (release 2020/2021); su macOS recenti potrebbe non caricarsi anche con l'eccezione kext di SIP attiva.
+
+**Testato e funzionante** su:
+- **MacBook Pro 16" 2019** (`MacBookPro16,1`, Intel Core i9-9980HK, 2,4 GHz)
+- **macOS 26.5.1** (Darwin 25.5.0, build 25F80) — l'ultima macOS installabile su questo modello
+- Il kext `com.sicreative.VoltageShift` **carica correttamente** con l'eccezione kext di SIP (`csrutil enable --without kext`); turbo, power limit e switch GPU sono operativi.
+
+Su altre macchine o versioni di macOS il kext legacy **non è garantito**: dipende da VoltageShift/OS, non dall'app. Se il kext non si carica, l'app mostra "kext: ✗ non caricato" e i controlli falliscono con un messaggio chiaro.
 
 ## Disinstallazione
 
@@ -88,3 +95,8 @@ sudo rm /usr/local/bin/voltageshift
 sudo rm -rf /Library/Extensions/VoltageShift.kext
 ```
 Per riattivare SIP pieno: Recovery → `csrutil enable` → riavvia.
+
+## Licenza
+
+Codice di TurboPower rilasciato sotto licenza **MIT** (vedi `LICENSE`).
+La licenza MIT si applica ai sorgenti di TurboPower in questo repository; **non** si applica ai binari di terzi in `staging/` (VoltageShift kext + CLI), software separato con propria licenza e non incluso nel repo (vedi "Ottenere VoltageShift").
